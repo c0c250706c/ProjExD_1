@@ -14,11 +14,12 @@ def main():
     kk_img = pg.image.load("fig/3.png") #練習3
     kk_img = pg.transform.flip(kk_img, True, False)
     kk_rct = kk_img.get_rect() #練習10-1
-    kk_rct.center = 300, 200 #練習10-2
+    #kk_rct.center = 300, 200 #練習10-2
     tmr = 0
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
+        
 
         key_lst = pg.key.get_pressed() #練習10-3
         #print(key_lst)
@@ -31,15 +32,17 @@ def main():
         #if key_lst[pg.K_LEFT]: #左矢印
             #kk_rct.move_ip(-1,0)
         
-
         x = tmr%3200
+
+        kk_rct.center = 300-x, 200 #練習10-2
+
         screen.blit(bg_img, [-x, 0]) #練習6
         screen.blit(bg_img2, [-x+1600, 0])#練習7
         screen.blit(bg_img, [-x+3200, 0])#練習9
         screen.blit(kk_img, kk_rct) #練習4.5 #練習10-3
         pg.display.update()
         tmr += 1      
-        clock.tick(800)
+        clock.tick(200)
 
 
 if __name__ == "__main__":
